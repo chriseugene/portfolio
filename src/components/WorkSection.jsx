@@ -14,13 +14,13 @@ const categories = [
 const files = {
   engineering: [
     {
-      emoji: '⚡', name: 'Automated Energy-Saving System', type: 'Embedded', color: '#3b82f6',
+      emoji: '⚡', name: 'Automated Energy-Saving System', type: 'Embedded', color: '#60a5fa',
       school: "St. Joseph's College of Engineering",
       desc: 'Designed and prototyped an automated energy management system with sequential response control logic. Presented findings to a faculty review panel with clear oral and written communication of complex technical content.',
       tags: ['Energy Systems', 'Embedded Systems', 'Automation', 'Control Logic'],
     },
     {
-      emoji: '💧', name: 'Micro Hydro-Electric — Blue Nile', type: 'Team Project', color: '#517d64',
+      emoji: '💧', name: 'Micro Hydro-Electric — Blue Nile', type: 'Team Project', color: '#7fb393',
       school: 'Saint Louis University',
       desc: 'Full engineering design for an 82.87 kW run-of-river micro hydro system serving 477 homes in rural Ethiopia. Covers Pelton turbine design, Darcy-Weisbach penstock analysis, water hammer, financial modelling (NPV, tariff), and environmental impact — 335 t CO₂/yr saved.',
       tags: ['Power Engineering', 'Hydraulics', 'Pelton Turbine', 'Financial Analysis', 'Sustainability'],
@@ -36,14 +36,14 @@ const files = {
   ],
   research: [
     {
-      emoji: '🔮', name: 'Graphene / MoS₂ Heterostructure', type: 'Lab Research', color: '#7c3aed',
+      emoji: '🔮', name: 'Graphene / MoS₂ Heterostructure', type: 'Lab Research', color: '#a78bfa',
       school: 'SLU — ECE 5930',
       desc: 'Fabricated high-crystalline MoS₂ on graphene/SiO₂ substrates using mask-free direct-write patterning and CVD. Preliminary Raman spectroscopy confirmed few-layer MoS₂ formation; SEM revealed well-defined triangular crystalline domains consistent with high-quality TMDC growth.',
       tags: ['CVD', 'Raman Spectroscopy', 'SEM', 'MoS₂', 'Solar Energy', '2D Materials'],
       coauthors: 'Faisal Wahabu · Kelly Shau · Chris Eugene',
     },
     {
-      emoji: '🔬', name: 'Plasmon-Enhanced Graphene/MoS₂/Ag Photodetector', type: 'Research Proposal', color: '#7c3aed',
+      emoji: '🔬', name: 'Plasmon-Enhanced Graphene/MoS₂/Ag Photodetector', type: 'Research Proposal', color: '#a78bfa',
       school: 'Saint Louis University',
       desc: 'Research proposal investigating a plasmon-enhanced vertical heterostructure for high-performance photodetection. Silver nanostructures provide plasmonic field enhancement; graphene enables rapid carrier transport from the MoS₂ photoactive layer for enhanced solar spectrum utilization.',
       tags: ['Nanomaterials', 'Graphene', 'MoS₂', 'Plasmonics', 'Optoelectronics'],
@@ -82,25 +82,25 @@ export default function WorkSection() {
   const tc = opened ? (typeColor[opened.type] ?? '#68635a') : '#e75d0b'
 
   return (
-    <section id="work" style={{ background: '#f0ebe3', padding: '80px 24px' }}>
+    <section id="work" style={{ background: '#13100c', padding: '80px 24px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
 
         <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#e75d0b', textAlign: 'center', fontSize: '13px', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
           Work
         </p>
-        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 44px)', textTransform: 'uppercase', color: '#544f47', marginBottom: '48px', letterSpacing: '-0.01em' }}>
+        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 44px)', textTransform: 'uppercase', color: '#ede6db', marginBottom: '48px', letterSpacing: '-0.01em' }}>
           Academic &amp; Research Projects
         </h2>
 
         {/* macOS window */}
-        <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 24px 80px rgba(84,79,71,0.16)', border: '1.5px solid rgba(84,79,71,0.12)' }}>
+        <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.416)', border: '1.5px solid rgba(255,255,255,0.102)' }}>
 
           {/* Title bar — shows breadcrumb when folder is open */}
-          <div style={{ background: '#e8e2da', borderBottom: '1.5px solid rgba(84,79,71,0.12)', padding: '11px 16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ background: '#231d17', borderBottom: '1.5px solid rgba(255,255,255,0.102)', padding: '11px 16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ff5f57', display: 'block' }} />
             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#febc2e', display: 'block' }} />
             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#28c840', display: 'block' }} />
-            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px', color: '#7d776e', fontWeight: 600 }}>
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px', color: '#a39d94', fontWeight: 600 }}>
               <span>Chris Eugene</span>
               {opened && (
                 <>
@@ -114,11 +114,11 @@ export default function WorkSection() {
           </div>
 
           {/* Finder body */}
-          <div className="finder-body" style={{ display: 'flex', minHeight: '420px', background: '#faf6f1' }}>
+          <div className="finder-body" style={{ display: 'flex', minHeight: '420px', background: '#16120e' }}>
 
             {/* Sidebar */}
-            <div className="finder-sidebar" style={{ width: '176px', borderRight: '1.5px solid rgba(84,79,71,0.10)', padding: '16px 12px', background: '#f5efe7', flexShrink: 0 }}>
-              <p style={{ fontSize: '10px', color: '#c4bfba', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, marginBottom: '8px', paddingLeft: '8px' }}>
+            <div className="finder-sidebar" style={{ width: '176px', borderRight: '1.5px solid rgba(255,255,255,0.085)', padding: '16px 12px', background: '#110e0b', flexShrink: 0 }}>
+              <p style={{ fontSize: '10px', color: '#6b655d', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, marginBottom: '8px', paddingLeft: '8px' }}>
                 Favourites
               </p>
               {categories.map(cat => (
@@ -139,14 +139,14 @@ export default function WorkSection() {
                 </button>
               ))}
 
-              <p style={{ fontSize: '10px', color: '#c4bfba', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, marginTop: '16px', marginBottom: '8px', paddingLeft: '8px' }}>
+              <p style={{ fontSize: '10px', color: '#6b655d', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700, marginTop: '16px', marginBottom: '8px', paddingLeft: '8px' }}>
                 Explore
               </p>
               <a
                 href="https://github.com/chriseugene" target="_blank" rel="noreferrer"
-                style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 8px', color: '#7d776e', textDecoration: 'none', fontSize: '12px', fontWeight: 500, borderRadius: '8px', transition: 'all 0.18s' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 8px', color: '#a39d94', textDecoration: 'none', fontSize: '12px', fontWeight: 500, borderRadius: '8px', transition: 'all 0.18s' }}
                 onMouseEnter={e => { e.currentTarget.style.background = 'rgba(231,93,11,0.07)'; e.currentTarget.style.color = '#e75d0b' }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#7d776e' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#a39d94' }}
               >
                 <span>🔗</span><span>View on GitHub</span>
               </a>
@@ -191,12 +191,12 @@ export default function WorkSection() {
                       onClick={() => setOpened(null)}
                       style={{
                         alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '6px',
-                        background: 'rgba(84,79,71,0.07)', border: 'none', borderRadius: '8px',
-                        padding: '5px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#7d776e',
+                        background: 'rgba(255,255,255,0.06)', border: 'none', borderRadius: '8px',
+                        padding: '5px 12px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#a39d94',
                         transition: 'background 0.15s',
                       }}
-                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(84,79,71,0.12)'}
-                      onMouseLeave={e => e.currentTarget.style.background = 'rgba(84,79,71,0.07)'}
+                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.102)'}
+                      onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
                     >
                       ← Back
                     </button>
@@ -219,25 +219,25 @@ export default function WorkSection() {
                           <span style={{ fontSize: '10px', padding: '3px 10px', borderRadius: '20px', background: `${tc}18`, color: tc, fontWeight: 700, border: `1px solid ${tc}28` }}>
                             {opened.type}
                           </span>
-                          <span style={{ fontSize: '11px', color: '#a89f95' }}>{opened.school}</span>
+                          <span style={{ fontSize: '11px', color: '#8f887e' }}>{opened.school}</span>
                         </div>
-                        <h3 style={{ fontWeight: 800, fontSize: '17px', color: '#544f47', lineHeight: 1.3, margin: 0 }}>
+                        <h3 style={{ fontWeight: 800, fontSize: '17px', color: '#ede6db', lineHeight: 1.3, margin: 0 }}>
                           {opened.name}
                         </h3>
                       </div>
                     </div>
 
                     {/* Divider */}
-                    <div style={{ height: '1px', background: 'rgba(84,79,71,0.10)' }} />
+                    <div style={{ height: '1px', background: 'rgba(255,255,255,0.085)' }} />
 
                     {/* Description */}
-                    <p style={{ fontSize: '14px', color: '#544f47', lineHeight: 1.78, margin: 0 }}>
+                    <p style={{ fontSize: '14px', color: '#ede6db', lineHeight: 1.78, margin: 0 }}>
                       {opened.desc}
                     </p>
 
                     {/* Co-authors */}
                     {opened.coauthors && (
-                      <p style={{ fontSize: '12px', color: '#a89f95', fontStyle: 'italic', margin: 0 }}>
+                      <p style={{ fontSize: '12px', color: '#8f887e', fontStyle: 'italic', margin: 0 }}>
                         Authors: {opened.coauthors}
                       </p>
                     )}
@@ -261,7 +261,7 @@ export default function WorkSection() {
           </div>
         </div>
 
-        <p style={{ textAlign: 'center', marginTop: '28px', fontSize: '13px', color: '#a89f95' }}>
+        <p style={{ textAlign: 'center', marginTop: '28px', fontSize: '13px', color: '#8f887e' }}>
           Want the full picture?{' '}
           <a href="/Chris_Eugene_Resume.pdf" download="Chris_Eugene_Resume.pdf"
             style={{ color: '#e75d0b', fontWeight: 700, textDecoration: 'none' }}
@@ -312,7 +312,7 @@ function FolderCard({ file, onOpen }) {
         </motion.div>
       </div>
 
-      <p style={{ fontSize: '11px', fontWeight: 600, color: '#544f47', textAlign: 'center', lineHeight: 1.3, maxWidth: '124px', margin: 0 }}>
+      <p style={{ fontSize: '11px', fontWeight: 600, color: '#ede6db', textAlign: 'center', lineHeight: 1.3, maxWidth: '124px', margin: 0 }}>
         {file.name}
       </p>
       <span style={{ fontSize: '9px', padding: '2px 8px', borderRadius: '20px', background: `${tc}18`, color: tc, fontWeight: 600, border: `1px solid ${tc}28` }}>

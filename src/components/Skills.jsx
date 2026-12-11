@@ -3,28 +3,29 @@
 ───────────────────────────────────────────────────────── */
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Flake from './Flake'
 
-const rickQuotes = [
-  "*burp* Wubba lubba dub dub! Nice skills, Morty!",
-  "I turned myself into a pickle once. Still got a 3.90 GPA.",
-  "*burp* ECE? In infinite universes only YOU chose the hardest one.",
-  "I've got a PhD in all of these... plus 12 more dimensions.",
-  "Nobody exists on purpose, Morty. But these skills do. 🧪",
+const flakeQuotes = [
+  "Hi! I'm Flake. One atom thick, fully opinionated.",
+  "Power systems AND neural nets? That's a heterostructure of skills.",
+  "Fun fact: my band gap goes direct when I'm a monolayer. Chris knows why.",
+  "Raman, SEM, CVD... Chris has looked at materials like me very closely. 👀",
+  "Psst. Scroll down to the Lab Bench and play with some spectra. ⬡",
 ]
 
-function RickSanchez() {
+function FlakeGuide() {
   const [visible, setVisible] = useState(false)
   const [quoteIdx, setQuoteIdx] = useState(0)
   const [dismissed, setDismissed] = useState(false)
 
-  // Slide Rick up shortly after the component mounts (i.e. section is in DOM)
+  // Slide Flake up shortly after the component mounts (i.e. section is in DOM)
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 600)
     return () => clearTimeout(t)
   }, [])
 
   function nextQuote() {
-    setQuoteIdx(i => (i + 1) % rickQuotes.length)
+    setQuoteIdx(i => (i + 1) % flakeQuotes.length)
   }
 
   return (
@@ -45,27 +46,27 @@ function RickSanchez() {
               transition={{ delay: 1.3, type: 'spring', stiffness: 200, damping: 18 }}
               onClick={nextQuote}
               style={{
-                background: '#fff',
-                border: '2px solid #544f47',
+                background: '#1e1914',
+                border: '2px solid #5c554c',
                 borderRadius: '14px',
                 padding: '10px 14px',
                 maxWidth: '210px',
                 position: 'relative',
                 marginBottom: '8px',
                 cursor: 'pointer',
-                boxShadow: '3px 4px 0px rgba(84,79,71,0.25)',
+                boxShadow: '3px 4px 0px rgba(0,0,0,0.6)',
               }}
             >
               {/* Dismiss × */}
               <button
                 onClick={e => { e.stopPropagation(); setDismissed(true) }}
-                style={{ position: 'absolute', top: '4px', right: '7px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '11px', color: '#a89f95', lineHeight: 1 }}
+                style={{ position: 'absolute', top: '4px', right: '7px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '11px', color: '#8f887e', lineHeight: 1 }}
               >✕</button>
 
-              <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '12px', color: '#544f47', margin: 0, lineHeight: 1.55, paddingRight: '12px' }}>
-                {rickQuotes[quoteIdx]}
+              <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '12px', color: '#ede6db', margin: 0, lineHeight: 1.55, paddingRight: '12px' }}>
+                {flakeQuotes[quoteIdx]}
               </p>
-              <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '9px', color: '#b0a99e', margin: '6px 0 0', textAlign: 'right' }}>
+              <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '9px', color: '#8f887e', margin: '6px 0 0', textAlign: 'right' }}>
                 tap for more →
               </p>
 
@@ -75,23 +76,19 @@ function RickSanchez() {
                 width: 0, height: 0,
                 borderLeft: '9px solid transparent',
                 borderRight: '9px solid transparent',
-                borderTop: '10px solid #544f47',
+                borderTop: '10px solid #5c554c',
               }} />
               <div style={{
                 position: 'absolute', bottom: '-7px', left: '50%', transform: 'translateX(-50%)',
                 width: 0, height: 0,
                 borderLeft: '7px solid transparent',
                 borderRight: '7px solid transparent',
-                borderTop: '8px solid #fff',
+                borderTop: '8px solid #1e1914',
               }} />
             </motion.div>
 
-            {/* Real Rick PNG */}
-            <img
-              src="/rick.png"
-              alt="Rick Sanchez"
-              style={{ width: '130px', display: 'block', filter: 'drop-shadow(2px 4px 8px rgba(0,0,0,0.25))' }}
-            />
+            {/* Flake */}
+            <Flake size={96} mood="happy" wave style={{ display: 'block', marginBottom: '6px', filter: 'drop-shadow(2px 4px 8px rgba(0,0,0,0.22))' }} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -121,7 +118,7 @@ const categories = [
     id: 'software',
     label: 'Software & AI/ML',
     emoji: '🧠',
-    color: '#3b82f6',
+    color: '#60a5fa',
     bg: 'rgba(59,130,246,0.07)',
     border: 'rgba(59,130,246,0.22)',
     skills: [
@@ -140,7 +137,7 @@ const categories = [
     id: 'nanofab',
     label: 'Nanofabrication & Materials',
     emoji: '🔬',
-    color: '#7c3aed',
+    color: '#a78bfa',
     bg: 'rgba(124,58,237,0.07)',
     border: 'rgba(124,58,237,0.22)',
     skills: [
@@ -156,7 +153,7 @@ const categories = [
     id: 'professional',
     label: 'Professional & Standards',
     emoji: '🤝',
-    color: '#517d64',
+    color: '#7fb393',
     bg: 'rgba(81,125,100,0.07)',
     border: 'rgba(81,125,100,0.22)',
     skills: [
@@ -178,18 +175,18 @@ export default function Skills() {
   }
 
   return (
-    <section id="skills" style={{ background: '#faf6f1', padding: '80px 24px', position: 'relative' }}>
-      <RickSanchez />
+    <section id="skills" style={{ background: '#16120e', padding: '80px 24px', position: 'relative' }}>
+      <FlakeGuide />
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>
 
         {/* Header */}
         <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#e75d0b', textAlign: 'center', fontSize: '13px', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
           Skills
         </p>
-        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 40px)', textTransform: 'uppercase', color: '#544f47', marginBottom: '12px', letterSpacing: '-0.01em' }}>
+        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 40px)', textTransform: 'uppercase', color: '#ede6db', marginBottom: '12px', letterSpacing: '-0.01em' }}>
           Technical Toolkit
         </h2>
-        <p style={{ textAlign: 'center', fontFamily: "'Architects Daughter', cursive", color: '#b0a99e', fontSize: '13px', marginBottom: '48px' }}>
+        <p style={{ textAlign: 'center', fontFamily: "'Architects Daughter', cursive", color: '#8f887e', fontSize: '13px', marginBottom: '48px' }}>
           click a category to expand ↓
         </p>
 
@@ -204,9 +201,9 @@ export default function Skills() {
                 style={{
                   borderRadius: '16px',
                   overflow: 'hidden',
-                  background: '#ffffff',
-                  border: `1.5px solid ${isOpen ? cat.color + '55' : 'rgba(84,79,71,0.10)'}`,
-                  boxShadow: isOpen ? `0 8px 28px ${cat.color}15` : '0 2px 12px rgba(84,79,71,0.05)',
+                  background: '#1e1914',
+                  border: `1.5px solid ${isOpen ? cat.color + '55' : 'rgba(255,255,255,0.085)'}`,
+                  boxShadow: isOpen ? `0 8px 28px ${cat.color}15` : '0 2px 12px rgba(0,0,0,0.13)',
                   transition: 'border-color 0.2s, box-shadow 0.2s',
                 }}
                 transition={{ layout: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
@@ -214,7 +211,7 @@ export default function Skills() {
                 {/* Category header — always visible */}
                 <motion.button
                   onClick={() => toggle(cat.id)}
-                  whileHover={{ backgroundColor: isOpen ? 'transparent' : 'rgba(84,79,71,0.02)' }}
+                  whileHover={{ backgroundColor: isOpen ? 'transparent' : 'rgba(255,255,255,0.017)' }}
                   style={{
                     width: '100%', display: 'flex', alignItems: 'center',
                     gap: '14px', padding: '18px 22px',
@@ -231,10 +228,10 @@ export default function Skills() {
                   </div>
 
                   <div style={{ flex: 1 }}>
-                    <p style={{ margin: 0, fontWeight: 700, fontSize: '15px', color: isOpen ? cat.color : '#544f47' }}>
+                    <p style={{ margin: 0, fontWeight: 700, fontSize: '15px', color: isOpen ? cat.color : '#ede6db' }}>
                       {cat.label}
                     </p>
-                    <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#b0a99e' }}>
+                    <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#8f887e' }}>
                       {cat.skills.length} skills
                     </p>
                   </div>

@@ -1,76 +1,17 @@
 /* ─────────────────────────────────────────────────────────
-   TimeTracker — Patrick Star asks if you're amazed
+   TimeTracker — Flake keeps count of your visit
 ───────────────────────────────────────────────────────── */
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import Flake from './Flake'
 
 const messages = [
   (t) => `You've been here ${t}… coincidence? I think NOT.`,
   (t) => `${t} of your life, dedicated to reading about Chris. Worth it? 👀`,
   (t) => `${t} in and still scrolling? You must be IMPRESSED.`,
-  (t) => `That's ${t} on this page. Hope it was better than watching TV.`,
+  (t) => `That's ${t} on this page. Longer than most CVD warm-ups.`,
   (t) => `${t} here. A recruiter takes 7 seconds. You're doing great. 🏆`,
 ]
-
-function PatrickStar() {
-  return (
-    <svg viewBox="0 0 120 160" width="120" height="160" xmlns="http://www.w3.org/2000/svg">
-      {/* Body */}
-      <ellipse cx="60" cy="90" rx="44" ry="52" fill="#f4a0b0" />
-      {/* Left arm */}
-      <ellipse cx="18" cy="72" rx="16" ry="9" fill="#f4a0b0" transform="rotate(-30 18 72)" />
-      {/* Right arm */}
-      <ellipse cx="102" cy="72" rx="16" ry="9" fill="#f4a0b0" transform="rotate(30 102 72)" />
-      {/* Left leg */}
-      <ellipse cx="30" cy="132" rx="14" ry="9" fill="#f4a0b0" transform="rotate(15 30 132)" />
-      {/* Right leg */}
-      <ellipse cx="90" cy="132" rx="14" ry="9" fill="#f4a0b0" transform="rotate(-15 90 132)" />
-
-      {/* Shorts body */}
-      <rect x="22" y="112" width="76" height="28" rx="6" fill="#4a9e4a" />
-      {/* Shorts bottom curve */}
-      <ellipse cx="60" cy="140" rx="38" ry="14" fill="#4a9e4a" />
-      {/* Waistband */}
-      <rect x="22" y="110" width="76" height="6" rx="3" fill="#2e7a2e" />
-
-      {/* Flowers on shorts */}
-      <circle cx="40" cy="124" r="5.5" fill="#9b59b6" />
-      <circle cx="40" cy="124" r="2.5" fill="#f9e547" />
-      <circle cx="60" cy="127" r="5.5" fill="#9b59b6" />
-      <circle cx="60" cy="127" r="2.5" fill="#f9e547" />
-      <circle cx="80" cy="124" r="5.5" fill="#9b59b6" />
-      <circle cx="80" cy="124" r="2.5" fill="#f9e547" />
-
-      {/* Eye whites */}
-      <ellipse cx="45" cy="78" rx="11" ry="12" fill="white" />
-      <ellipse cx="75" cy="78" rx="11" ry="12" fill="white" />
-      {/* Pupils */}
-      <circle cx="48" cy="80" r="6" fill="#1a1a1a" />
-      <circle cx="78" cy="80" r="6" fill="#1a1a1a" />
-      {/* Eye shine */}
-      <circle cx="50" cy="78" r="2.2" fill="white" />
-      <circle cx="80" cy="78" r="2.2" fill="white" />
-
-      {/* Nose */}
-      <ellipse cx="60" cy="91" rx="5" ry="3.5" fill="#e8809a" />
-
-      {/* Mouth — wide amazed grin */}
-      <path d="M 38 102 Q 60 122 82 102" fill="#7a1020" />
-      <path d="M 38 102 Q 60 107 82 102" fill="#f4a0b0" />
-      {/* Teeth */}
-      <rect x="46" y="102" width="11" height="7" rx="2" fill="white" />
-      <rect x="63" y="102" width="11" height="7" rx="2" fill="white" />
-
-      {/* Eyebrows raised */}
-      <path d="M 35 66 Q 45 60 56 66" stroke="#d07090" strokeWidth="3" fill="none" strokeLinecap="round"/>
-      <path d="M 64 66 Q 75 60 85 66" stroke="#d07090" strokeWidth="3" fill="none" strokeLinecap="round"/>
-
-      {/* Freckles / texture */}
-      <circle cx="33" cy="95" r="2.5" fill="#e8809a" opacity="0.45"/>
-      <circle cx="87" cy="98" r="2.5" fill="#e8809a" opacity="0.45"/>
-    </svg>
-  )
-}
 
 export default function TimeTracker() {
   const [seconds, setSeconds] = useState(0)
@@ -96,12 +37,10 @@ export default function TimeTracker() {
         flexWrap: 'wrap',
       }}>
 
-        {/* Patrick */}
-        <img
-          src="/patrick.png"
-          alt="Patrick Star"
-          style={{ width: '360px', display: 'block', flexShrink: 0, filter: 'drop-shadow(2px 4px 12px rgba(0,0,0,0.5))' }}
-        />
+        {/* Flake */}
+        <div style={{ padding: '10px 0 26px 56px', flexShrink: 0 }}>
+          <Flake size={150} mood="wow" style={{ filter: 'drop-shadow(0 0 22px rgba(231,93,11,0.35))' }} />
+        </div>
 
         {/* Speech bubble */}
         <motion.div
@@ -109,35 +48,35 @@ export default function TimeTracker() {
           whileInView={{ opacity: 1, scale: 1, x: 0 }}
           viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.65, type: 'spring', stiffness: 180, damping: 18 }}
-          style={{ marginBottom: '28px', maxWidth: '340px', position: 'relative', marginLeft: '-100px' }}
+          style={{ marginBottom: '28px', maxWidth: '340px', position: 'relative', marginLeft: '4px' }}
         >
           <div style={{
-            background: '#fff',
+            background: '#1e1914',
             borderRadius: '18px',
             padding: '18px 22px',
             boxShadow: '4px 5px 0px rgba(0,0,0,0.4)',
-            border: '2px solid #544f47',
+            border: '2px solid #5c554c',
             position: 'relative',
           }}>
-            {/* Bubble tail → points left toward Patrick */}
+            {/* Bubble tail → points left toward Flake */}
             <div style={{
               position: 'absolute', left: '-15px', bottom: '32px',
               width: 0, height: 0,
               borderTop: '9px solid transparent',
               borderBottom: '9px solid transparent',
-              borderRight: '15px solid #544f47',
+              borderRight: '15px solid #5c554c',
             }} />
             <div style={{
               position: 'absolute', left: '-11px', bottom: '33px',
               width: 0, height: 0,
               borderTop: '8px solid transparent',
               borderBottom: '8px solid transparent',
-              borderRight: '13px solid #fff',
+              borderRight: '13px solid #1e1914',
             }} />
 
             <p style={{
               fontFamily: "'Architects Daughter', cursive",
-              fontSize: '13px', color: '#544f47',
+              fontSize: '13px', color: '#ede6db',
               margin: '0 0 12px', lineHeight: 1.6,
             }}>
               {messages[msgIdx](timeDisplay)}
@@ -152,17 +91,17 @@ export default function TimeTracker() {
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '20px', fontWeight: 700, color: '#e75d0b', letterSpacing: '0.05em' }}>
                 {timeDisplay}
               </span>
-              <span style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '11px', color: '#7d776e' }}>
+              <span style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '11px', color: '#a39d94' }}>
                 on page
               </span>
             </div>
 
             <p style={{
               fontFamily: "'Architects Daughter', cursive",
-              fontSize: '12px', color: '#b0a99e',
+              fontSize: '12px', color: '#8f887e',
               margin: '10px 0 0', textAlign: 'right',
             }}>
-              Are ya AMAZED yet? 🌟
+              Still here? I'm flattered. ⬡
             </p>
           </div>
         </motion.div>

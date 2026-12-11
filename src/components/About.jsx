@@ -12,15 +12,15 @@ const stagger = {
 
 const highlights = [
   { icon: '🎓', label: 'GPA 3.90',     sub: 'M.S. ECE · SLU'              },
-  { icon: '📚', label: '2× Teaching Assistant', sub: 'Physics & Energy Conversions · SLU' },
-  { icon: '💼', label: '4+ Roles',     sub: 'Research · Industry · Academia' },
+  { icon: '⚛️', label: 'Faculty Assistant', sub: 'Physics · WashU'           },
+  { icon: '🔬', label: 'CVD · Raman · SEM', sub: '2D materials & nanowires' },
   { icon: '📍', label: 'St. Louis, MO', sub: 'Open to relocation'           },
 ]
 
 
 export default function About() {
   return (
-    <section id="about" style={{ background: '#f5efe7', padding: '100px 24px' }}>
+    <section id="about" style={{ background: '#110e0b', padding: '100px 24px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <motion.div
           variants={stagger}
@@ -50,7 +50,7 @@ export default function About() {
                 position: 'absolute', inset: 0,
                 transform: 'translate(6px, 6px)',
                 borderRadius: '20px',
-                border: '2px solid #544f47',
+                border: '2px solid #5c554c',
                 opacity: 0.10,
               }} />
               {/* Photo card */}
@@ -59,7 +59,7 @@ export default function About() {
                 borderRadius: '20px',
                 overflow: 'hidden',
                 boxShadow: '0 24px 60px rgba(26,21,16,0.22)',
-                border: '1.5px solid rgba(84,79,71,0.10)',
+                border: '1.5px solid rgba(255,255,255,0.085)',
                 aspectRatio: '3 / 4',
               }}>
                 <img
@@ -88,7 +88,7 @@ export default function About() {
                     color: 'rgba(245,239,231,0.90)',
                     letterSpacing: '0.04em',
                   }}>
-                    m.s. ece graduate · may 2026
+                    faculty assistant · washu physics
                   </span>
                 </div>
               </div>
@@ -114,34 +114,36 @@ export default function About() {
               fontFamily: "'Bricolage Grotesque', sans-serif",
               fontWeight: 900,
               fontSize: 'clamp(26px, 4vw, 44px)',
-              color: '#1a1510',
+              color: '#f5efe7',
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
               marginBottom: '22px',
             }}>
-              Hardware first,<br />
-              <span style={{ color: '#e75d0b', fontStyle: 'italic' }}>systems thinker</span> always.
+              Teaching physics,<br />
+              <span style={{ color: '#e75d0b', fontStyle: 'italic' }}>growing materials</span> one layer at a time.
             </motion.h2>
 
             {/* Bio paragraphs */}
             <motion.p variants={fadeUp} style={{
               fontSize: '15.5px', lineHeight: 1.78,
-              color: '#544f47', marginBottom: '14px',
+              color: '#ede6db', marginBottom: '14px',
             }}>
-              I'm Chris Eugene — an M.S. Electrical & Computer Engineering graduate from
-              Saint Louis University (GPA 3.90, May 2026). I'm an engineer who works
-              across the full stack of a system: from the physics of a device to the
-              circuits that drive it, and the software that ties everything together.
+              I'm Chris Eugene, a Faculty Assistant in the Physics Department at
+              Washington University in St. Louis. I lead weekly recitation sections and
+              support the undergraduate physics labs, helping students connect the math
+              on the page to what actually happens on the bench. I hold an M.S. in
+              Electrical &amp; Computer Engineering from Saint Louis University (GPA 3.90, May 2026).
             </motion.p>
 
             <motion.p variants={fadeUp} style={{
               fontSize: '15.5px', lineHeight: 1.78,
-              color: '#544f47', marginBottom: '30px',
+              color: '#ede6db', marginBottom: '30px',
             }}>
-              My experience spans research, hardware design, and systems engineering —
-              with a strong foundation in both the analytical and the hands-on. I like
-              problems that cross discipline boundaries, and I believe the best
-              solutions come from understanding a system end to end.
+              My research interest is nanomaterials fabrication: growing thin films by CVD,
+              building 2D materials and van der Waals heterostructures, characterizing them
+              with Raman and SEM, and turning them into optoelectronic devices. In
+              Dr. Kuljanishvili's nanofabrication lab at SLU, I grew ZnO nanowires and
+              worked on MoS₂/graphene heterostructures, and I want to take that work much further.
             </motion.p>
 
             {/* Highlight chips */}
@@ -151,22 +153,22 @@ export default function About() {
               {highlights.map(({ icon, label, sub }) => (
                 <div key={label} style={{
                   display: 'flex', alignItems: 'center', gap: '10px',
-                  background: 'white',
-                  border: '1.5px solid rgba(84,79,71,0.10)',
+                  background: '#1e1914',
+                  border: '1.5px solid rgba(255,255,255,0.085)',
                   borderRadius: '14px',
                   padding: '9px 14px',
-                  boxShadow: '0 2px 10px rgba(84,79,71,0.06)',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.156)',
                 }}>
                   <span style={{ fontSize: '16px' }}>{icon}</span>
                   <div>
                     <p style={{
                       fontFamily: "'Bricolage Grotesque', sans-serif",
                       fontWeight: 700, fontSize: '12px',
-                      color: '#1a1510', margin: 0, lineHeight: 1.2,
+                      color: '#f5efe7', margin: 0, lineHeight: 1.2,
                     }}>{label}</p>
                     <p style={{
                       fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: '9.5px', color: '#a89f95',
+                      fontSize: '9.5px', color: '#8f887e',
                       margin: 0, marginTop: '2px', letterSpacing: '0.03em',
                     }}>{sub}</p>
                   </div>

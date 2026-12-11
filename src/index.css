@@ -5,15 +5,15 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background-color: #f5efe7;
+    background-color: #110e0b;
     /* subtle engineering graph-paper grid across every section */
     background-image:
-      linear-gradient(rgba(84,79,71,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(84,79,71,0.035) 1px, transparent 1px),
-      linear-gradient(rgba(84,79,71,0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(84,79,71,0.018) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
     background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-    color: #544f47;
+    color: #ede6db;
     font-family: 'Bricolage Grotesque', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -116,7 +116,7 @@ main > * + * {
   .finder-sidebar {
     width: 100% !important;
     border-right: none !important;
-    border-bottom: 1.5px solid rgba(84,79,71,0.10) !important;
+    border-bottom: 1.5px solid rgba(255,255,255,0.08) !important;
     padding: 12px 12px 8px !important;
     display: flex !important;
     flex-wrap: wrap !important;
@@ -139,7 +139,7 @@ main > * + * {
   .finder-sidebar > a {
     padding: 5px 12px !important;
     font-size: 12px !important;
-    border: 1px solid rgba(84,79,71,0.15) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
     border-radius: 20px !important;
   }
 }

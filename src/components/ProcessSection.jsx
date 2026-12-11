@@ -9,7 +9,7 @@ const steps = [
     num: '01',
     title: 'Research & Analysis',
     description: 'Deep dive into the problem space. Literature review, constraint analysis, and clear requirements before touching any code or circuit.',
-    bg: '#f5d5c0',
+    bg: '#3a2418',
     lineColor: 'rgba(180,90,20,0.11)',
     numColor: '#e75d0b',
     rotate: -1.8,
@@ -18,16 +18,16 @@ const steps = [
     num: '02',
     title: 'Design & Planning',
     description: 'System architecture, project scoping, and clear milestones. I draw block diagrams, write specs, and prototype before committing to a build.',
-    bg: '#faf6f1',
-    lineColor: 'rgba(84,79,71,0.08)',
-    numColor: '#7d776e',
+    bg: '#16120e',
+    lineColor: 'rgba(255,255,255,0.068)',
+    numColor: '#a39d94',
     rotate: 1.4,
   },
   {
     num: '03',
     title: 'Build & Implement',
     description: 'Hands-on development with clean, well-commented code. Iterative testing at every stage. Real, measurable results over theoretical elegance.',
-    bg: '#f5f0c8',
+    bg: '#353119',
     lineColor: 'rgba(180,160,0,0.10)',
     numColor: '#a08a00',
     rotate: -0.9,
@@ -36,22 +36,22 @@ const steps = [
     num: '04',
     title: 'Test & Document',
     description: 'Thorough validation, performance benchmarking, and comprehensive documentation — so the work endures and others can build on top of it.',
-    bg: '#d8eedf',
+    bg: '#1d3126',
     lineColor: 'rgba(81,125,100,0.11)',
-    numColor: '#517d64',
+    numColor: '#7fb393',
     rotate: 1.6,
   },
 ]
 
 export default function ProcessSection() {
   return (
-    <section id="process" style={{ background: '#faf6f1', padding: '80px 24px' }}>
+    <section id="process" style={{ background: '#16120e', padding: '80px 24px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
 
         <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#e75d0b', textAlign: 'center', fontSize: '13px', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
           How I work
         </p>
-        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 44px)', textTransform: 'uppercase', color: '#544f47', marginBottom: '56px', letterSpacing: '-0.01em' }}>
+        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 44px)', textTransform: 'uppercase', color: '#ede6db', marginBottom: '56px', letterSpacing: '-0.01em' }}>
           My Process
         </h2>
 
@@ -89,10 +89,10 @@ export default function ProcessSection() {
                 <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '42px', color: step.numColor, marginBottom: '10px', lineHeight: 1 }}>
                   {step.num}
                 </p>
-                <h3 style={{ fontWeight: 800, fontSize: '16px', color: '#544f47', marginBottom: '10px', lineHeight: 1.3 }}>
+                <h3 style={{ fontWeight: 800, fontSize: '16px', color: '#ede6db', marginBottom: '10px', lineHeight: 1.3 }}>
                   {step.title}
                 </h3>
-                <p style={{ fontSize: '13px', color: '#68635a', lineHeight: 1.68, margin: 0 }}>
+                <p style={{ fontSize: '13px', color: '#c9c1b5', lineHeight: 1.68, margin: 0 }}>
                   {step.description}
                 </p>
               </div>

@@ -4,8 +4,30 @@
 ───────────────────────────────────────────────────────── */
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Flake from './Flake'
+
+const flakeLines = [
+  "Two TA roles, industry QA, and IT support? That's more layers than me, and I'm a 2D material.",
+  "I ran the numbers on this timeline. Signal is strong, noise is low. Excellent peak.",
+  "Teaching physics AND passing 98% of audits? Chris clearly has good thermal management.",
+  "I'm one atom thick and even I can see the depth here.",
+  "Grown in a CVD furnace at 750 °C. Still not as hot as this résumé.",
+]
+
 
 const experiences = [
+  {
+    title: 'Faculty Assistant — Physics Department',
+    org: 'Washington University in St. Louis', location: 'St. Louis, MO',
+    period: 'Aug 2026 – Present', type: 'academic',
+    icon: '⚛️',
+    bullets: [
+      { x: 'Lead six weekly recitation sections', y: 'for introductory physics students', z: 'working through problem-solving strategies and clearing up lecture and lab concepts.' },
+      { x: 'Support hands-on undergraduate physics labs', y: 'from setup to troubleshooting', z: 'partnering with the lab manager to keep experiments running smoothly in every section.' },
+      { x: 'Grade lab reports in Gradescope', y: 'against the course rubric', z: 'giving clear, consistent feedback on data tables, graphs, and percent-difference analysis.' },
+      { x: 'Build lab presentation decks', y: 'for experiments such as 1D and 2D collisions', z: 'turning the lab manual into step-by-step slides students can follow in the room.' },
+    ],
+  },
   {
     title: 'Teaching Assistant — Energy Conversions',
     org: 'Saint Louis University', location: 'St. Louis, MO',
@@ -57,7 +79,7 @@ const experiences = [
 
 const accent = {
   academic: { color: '#e75d0b', bg: 'rgba(231,93,11,0.07)', border: 'rgba(231,93,11,0.20)', dot: 'rgba(231,93,11,0.15)' },
-  industry:  { color: '#517d64', bg: 'rgba(81,125,100,0.07)', border: 'rgba(81,125,100,0.22)', dot: 'rgba(81,125,100,0.15)' },
+  industry:  { color: '#7fb393', bg: 'rgba(81,125,100,0.07)', border: 'rgba(81,125,100,0.22)', dot: 'rgba(81,125,100,0.15)' },
 }
 
 export default function Experience() {
@@ -68,16 +90,16 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" style={{ background: '#f0ebe3', padding: '80px 24px' }}>
+    <section id="experience" style={{ background: '#13100c', padding: '80px 24px' }}>
       <div style={{ maxWidth: '720px', margin: '0 auto' }}>
 
         <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#e75d0b', textAlign: 'center', fontSize: '13px', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
           Experience
         </p>
-        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 40px)', textTransform: 'uppercase', color: '#544f47', marginBottom: '12px', letterSpacing: '-0.01em' }}>
+        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 40px)', textTransform: 'uppercase', color: '#ede6db', marginBottom: '12px', letterSpacing: '-0.01em' }}>
           Professional Experience
         </h2>
-        <p style={{ textAlign: 'center', fontFamily: "'Architects Daughter', cursive", color: '#b0a99e', fontSize: '13px', marginBottom: '48px' }}>
+        <p style={{ textAlign: 'center', fontFamily: "'Architects Daughter', cursive", color: '#8f887e', fontSize: '13px', marginBottom: '48px' }}>
           click any role to expand ↓
         </p>
 
@@ -117,9 +139,9 @@ export default function Experience() {
                     onClick={() => toggle(exp.title)}
                     style={{
                       flex: 1, borderRadius: '16px', overflow: 'hidden', cursor: 'pointer',
-                      background: '#ffffff',
-                      border: `1.5px solid ${isOpen ? a.color + '55' : 'rgba(84,79,71,0.10)'}`,
-                      boxShadow: isOpen ? `0 8px 28px ${a.color}18` : '0 2px 12px rgba(84,79,71,0.06)',
+                      background: '#1e1914',
+                      border: `1.5px solid ${isOpen ? a.color + '55' : 'rgba(255,255,255,0.085)'}`,
+                      boxShadow: isOpen ? `0 8px 28px ${a.color}18` : '0 2px 12px rgba(0,0,0,0.156)',
                       transition: 'border-color 0.2s, box-shadow 0.2s',
                     }}
                     whileHover={{ y: isOpen ? 0 : -2 }}
@@ -134,17 +156,17 @@ export default function Experience() {
                         </div>
 
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <h3 style={{ fontWeight: 700, fontSize: '14px', color: '#544f47', lineHeight: 1.3, margin: 0 }}>
+                          <h3 style={{ fontWeight: 700, fontSize: '14px', color: '#ede6db', lineHeight: 1.3, margin: 0 }}>
                             {exp.title}
                           </h3>
-                          <p style={{ fontSize: '12px', color: '#7d776e', marginTop: '3px' }}>
-                            {exp.org} <span style={{ color: '#c4bfba' }}>·</span> {exp.location}
+                          <p style={{ fontSize: '12px', color: '#a39d94', marginTop: '3px' }}>
+                            {exp.org} <span style={{ color: '#6b655d' }}>·</span> {exp.location}
                           </p>
                           <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '7px', flexWrap: 'wrap' }}>
                             <span style={{ fontSize: '10px', padding: '2px 9px', borderRadius: '20px', fontWeight: 600, background: a.bg, color: a.color, border: `1px solid ${a.border}` }}>
                               {exp.period}
                             </span>
-                            <span style={{ fontSize: '10px', padding: '2px 9px', borderRadius: '20px', fontWeight: 600, background: 'rgba(84,79,71,0.05)', color: '#a89f95', border: '1px solid rgba(84,79,71,0.10)', textTransform: 'capitalize' }}>
+                            <span style={{ fontSize: '10px', padding: '2px 9px', borderRadius: '20px', fontWeight: 600, background: 'rgba(255,255,255,0.043)', color: '#8f887e', border: '1px solid rgba(255,255,255,0.085)', textTransform: 'capitalize' }}>
                               {exp.type}
                             </span>
                           </div>
@@ -186,7 +208,7 @@ export default function Experience() {
 
                                 <div style={{ flex: 1 }}>
                                   {/* X — the accomplishment / result (bold + accent) */}
-                                  <p style={{ margin: '0 0 3px', fontSize: '13px', fontWeight: 700, color: '#3a3530', lineHeight: 1.4 }}>
+                                  <p style={{ margin: '0 0 3px', fontSize: '13px', fontWeight: 700, color: '#f5efe7', lineHeight: 1.4 }}>
                                     {b.x}
                                   </p>
                                   {/* Y — the metric / scale (small chip) */}
@@ -199,7 +221,7 @@ export default function Experience() {
                                     📊 {b.y}
                                   </span>
                                   {/* Z — how it was done (muted body) */}
-                                  <p style={{ margin: 0, fontSize: '12px', color: '#7d776e', lineHeight: 1.6 }}>
+                                  <p style={{ margin: 0, fontSize: '12px', color: '#a39d94', lineHeight: 1.6 }}>
                                     {b.z}
                                   </p>
                                 </div>
@@ -218,6 +240,44 @@ export default function Experience() {
         </div>
 
       </div>
+
+      {/* ── Flake cameo ── */}
+      <div style={{ background: '#13100c', marginTop: '60px', marginLeft: '-24px', marginRight: '-24px', marginBottom: '-80px', padding: '0 24px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '18px', flexWrap: 'wrap' }}>
+        {/* Flake */}
+        <div style={{ padding: '18px 8px 14px 40px', flexShrink: 0 }}>
+          <Flake size={140} mood="think" style={{ filter: 'drop-shadow(2px 5px 10px rgba(0,0,0,0.6))' }} />
+        </div>
+
+        {/* Speech bubble */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, x: -12 }}
+          whileInView={{ opacity: 1, scale: 1, x: 0 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{ delay: 0.5, type: 'spring', stiffness: 180, damping: 18 }}
+          style={{ marginBottom: '24px', maxWidth: '360px', position: 'relative' }}
+        >
+          <div style={{
+            background: '#1e1914',
+            borderRadius: '18px',
+            padding: '18px 22px',
+            boxShadow: '4px 5px 0px rgba(0,0,0,0.4)',
+            border: '2px solid #5c554c',
+            position: 'relative',
+          }}>
+            {/* Bubble tail → points left toward Flake */}
+            <div style={{ position: 'absolute', left: '-15px', bottom: '32px', width: 0, height: 0, borderTop: '9px solid transparent', borderBottom: '9px solid transparent', borderRight: '15px solid #5c554c' }} />
+            <div style={{ position: 'absolute', left: '-11px', bottom: '33px', width: 0, height: 0, borderTop: '8px solid transparent', borderBottom: '8px solid transparent', borderRight: '13px solid #1e1914' }} />
+
+            <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '13px', color: '#ede6db', margin: '0 0 12px', lineHeight: 1.6 }}>
+              {flakeLines[Math.floor(Math.random() * flakeLines.length)]}
+            </p>
+            <p style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '11px', color: '#8f887e', margin: 0, textAlign: 'right' }}>
+              — Flake, resident 2D crystal ⬡
+            </p>
+          </div>
+        </motion.div>
+      </div>
+
     </section>
   )
 }

@@ -5,6 +5,7 @@ const links = [
   { label: 'Education',  href: '#education'   },
   { label: 'Experience', href: '#experience'  },
   { label: 'Skills',     href: '#skills'      },
+  { label: 'Lab',        href: '#lab'         },
   { label: 'Process',    href: '#process'     },
   { label: 'Notes',      href: '#references'  },
   { label: 'Contact',    href: '#contact'     },
@@ -25,11 +26,11 @@ export default function Navbar() {
       <nav
         className="pointer-events-auto w-full max-w-3xl flex items-center justify-between gap-6 px-5 py-3 rounded-2xl border transition-all duration-300"
         style={{
-          background: scrolled ? 'rgba(245,239,231,0.88)' : 'rgba(245,239,231,0.70)',
+          background: scrolled ? 'rgba(22,18,14,0.88)' : 'rgba(22,18,14,0.70)',
           backdropFilter: 'blur(18px)',
           WebkitBackdropFilter: 'blur(18px)',
-          borderColor: scrolled ? 'rgba(231,93,11,0.20)' : 'rgba(84,79,71,0.13)',
-          boxShadow: scrolled ? '0 4px 24px rgba(84,79,71,0.12)' : '0 2px 12px rgba(84,79,71,0.06)',
+          borderColor: scrolled ? 'rgba(231,93,11,0.28)' : 'rgba(255,255,255,0.10)',
+          boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.45)' : '0 2px 12px rgba(0,0,0,0.3)',
         }}
       >
         {/* Logo */}
@@ -38,7 +39,7 @@ export default function Navbar() {
           className="font-hand text-xl font-bold shrink-0"
           style={{ color: '#e75d0b', fontFamily: "'Architects Daughter', cursive" }}
         >
-          CE<span style={{ color: '#c4bfba' }}>.</span>
+          CE<span style={{ color: '#6b655d' }}>.</span>
         </a>
 
         {/* Desktop links */}
@@ -60,7 +61,7 @@ export default function Navbar() {
         {/* Mobile hamburger */}
         <button
           className="md:hidden p-1.5 rounded-lg transition-colors"
-          style={{ color: '#68635a' }}
+          style={{ color: '#c9c1b5' }}
           onClick={() => setOpen(o => !o)}
           aria-label="Toggle menu"
         >
@@ -77,7 +78,7 @@ export default function Navbar() {
         <div
           className="pointer-events-auto absolute top-[4.5rem] left-4 right-4 rounded-2xl border px-3 py-3 flex flex-col gap-0.5 shadow-xl"
           style={{
-            background: 'rgba(250,246,241,0.97)',
+            background: 'rgba(22,18,14,0.96)',
             backdropFilter: 'blur(20px)',
             borderColor: 'rgba(231,93,11,0.15)',
           }}
@@ -88,9 +89,9 @@ export default function Navbar() {
               href={l.href}
               onClick={() => setOpen(false)}
               className="px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
-              style={{ color: '#544f47' }}
+              style={{ color: '#ede6db' }}
               onMouseEnter={e => { e.currentTarget.style.background = 'rgba(231,93,11,0.08)'; e.currentTarget.style.color = '#e75d0b' }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#544f47' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#ede6db' }}
             >
               {l.label}
             </a>
@@ -114,13 +115,13 @@ function NavLink({ href, children }) {
     <a
       href={href}
       className="px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all duration-150"
-      style={{ color: '#68635a' }}
+      style={{ color: '#c9c1b5' }}
       onMouseEnter={e => {
         e.currentTarget.style.color = '#e75d0b'
         e.currentTarget.style.background = 'rgba(231,93,11,0.07)'
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.color = '#68635a'
+        e.currentTarget.style.color = '#c9c1b5'
         e.currentTarget.style.background = 'transparent'
       }}
     >

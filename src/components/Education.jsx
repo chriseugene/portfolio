@@ -43,7 +43,7 @@ const degrees = [
     gpa: '3.67',
     ref: 'B.S.',
     emoji: '📚',
-    accentColor: '#517d64',
+    accentColor: '#7fb393',
     accentBg:    'rgba(81,125,100,0.07)',
     accentBorder:'rgba(81,125,100,0.22)',
     courses: [
@@ -91,14 +91,14 @@ export default function Education() {
   const back  = degrees[1 - frontIdx]
 
   return (
-    <section id="education" style={{ background: '#faf6f1', padding: '80px 24px' }}>
+    <section id="education" style={{ background: '#16120e', padding: '80px 24px' }}>
       <div style={{ maxWidth: '640px', margin: '0 auto' }}>
 
         {/* Header */}
         <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#e75d0b', textAlign: 'center', fontSize: '13px', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
           Education
         </p>
-        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 40px)', textTransform: 'uppercase', color: '#544f47', marginBottom: '48px', letterSpacing: '-0.01em' }}>
+        <h2 style={{ textAlign: 'center', fontWeight: 900, fontSize: 'clamp(26px, 4vw, 40px)', textTransform: 'uppercase', color: '#ede6db', marginBottom: '48px', letterSpacing: '-0.01em' }}>
           Academic Background
         </h2>
 
@@ -138,7 +138,7 @@ export default function Education() {
 
         {/* Hint + dots */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', marginTop: '24px' }}>
-          <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#b0a99e', fontSize: '13px', margin: 0 }}>
+          <p style={{ fontFamily: "'Architects Daughter', cursive", color: '#8f887e', fontSize: '13px', margin: 0 }}>
             ← drag to see {front.ref === 'M.S.' ? 'B.S.' : 'M.S.'} →
           </p>
           <div style={{ display: 'flex', gap: '8px' }}>
@@ -153,7 +153,7 @@ export default function Education() {
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'all 0.25s',
-                  background: i === frontIdx ? front.accentColor : 'rgba(84,79,71,0.15)',
+                  background: i === frontIdx ? front.accentColor : 'rgba(255,255,255,0.128)',
                   width: i === frontIdx ? '28px' : '8px',
                   padding: 0,
                 }}
@@ -173,11 +173,11 @@ function DegreeCard({ degree }) {
   return (
     <div
       style={{
-        background: '#ffffff',
+        background: '#1e1914',
         border: `1.5px solid ${accentBorder}`,
         borderRadius: '20px',
         padding: '24px',
-        boxShadow: '0 4px 24px rgba(84,79,71,0.09)',
+        boxShadow: '0 4px 24px rgba(0,0,0,0.234)',
         userSelect: 'none',
       }}
     >
@@ -187,13 +187,13 @@ function DegreeCard({ degree }) {
           <span style={{ display: 'inline-block', fontSize: '11px', padding: '2px 10px', borderRadius: '20px', fontWeight: 600, marginBottom: '8px', background: accentBg, color: accentColor, border: `1px solid ${accentBorder}` }}>
             {degree.period}
           </span>
-          <h3 style={{ fontWeight: 700, fontSize: '16px', color: '#544f47', lineHeight: 1.3, margin: 0 }}>
+          <h3 style={{ fontWeight: 700, fontSize: '16px', color: '#ede6db', lineHeight: 1.3, margin: 0 }}>
             {degree.emoji} {degree.degree}
           </h3>
           <p style={{ fontWeight: 600, fontSize: '13px', marginTop: '3px', color: accentColor }}>
             {degree.field}
           </p>
-          <p style={{ fontSize: '12px', marginTop: '2px', color: '#a89f95' }}>
+          <p style={{ fontSize: '12px', marginTop: '2px', color: '#8f887e' }}>
             {degree.school} — {degree.location}
           </p>
         </div>
@@ -201,13 +201,13 @@ function DegreeCard({ degree }) {
           <div style={{ fontFamily: "'Architects Daughter', cursive", fontSize: '28px', fontWeight: 700, color: accentColor, lineHeight: 1 }}>
             {degree.gpa}
           </div>
-          <div style={{ fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#a89f95' }}>GPA</div>
+          <div style={{ fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8f887e' }}>GPA</div>
         </div>
       </div>
 
       {/* Coursework */}
       <div style={{ marginBottom: '16px' }}>
-        <p style={{ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: '#c4bfba', marginBottom: '8px' }}>
+        <p style={{ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: '#6b655d', marginBottom: '8px' }}>
           Coursework
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -222,7 +222,7 @@ function DegreeCard({ degree }) {
       {/* Activities & societies */}
       {degree.activities && (
         <div style={{ marginBottom: '16px' }}>
-          <p style={{ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: '#c4bfba', marginBottom: '10px' }}>
+          <p style={{ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, color: '#6b655d', marginBottom: '10px' }}>
             Activities &amp; Societies
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -230,8 +230,8 @@ function DegreeCard({ degree }) {
               <div key={a.name} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontSize: '18px', flexShrink: 0 }}>{a.icon}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontWeight: 700, fontSize: '12px', color: '#544f47', margin: 0, lineHeight: 1.3 }}>{a.name}</p>
-                  <p style={{ fontSize: '11px', color: '#a89f95', margin: '1px 0 0' }}>{a.role} · {a.years}</p>
+                  <p style={{ fontWeight: 700, fontSize: '12px', color: '#ede6db', margin: 0, lineHeight: 1.3 }}>{a.name}</p>
+                  <p style={{ fontSize: '11px', color: '#8f887e', margin: '1px 0 0' }}>{a.role} · {a.years}</p>
                 </div>
               </div>
             ))}
@@ -247,7 +247,7 @@ function DegreeCard({ degree }) {
             <p style={{ fontSize: '11px', fontWeight: 700, color: '#b28e00', lineHeight: 1.4, margin: 0 }}>
               {degree.scholarship.name}
             </p>
-            <p style={{ fontSize: '11px', marginTop: '4px', color: '#a89f95', lineHeight: 1.55, margin: '4px 0 0' }}>
+            <p style={{ fontSize: '11px', marginTop: '4px', color: '#8f887e', lineHeight: 1.55, margin: '4px 0 0' }}>
               {degree.scholarship.desc}
             </p>
           </div>

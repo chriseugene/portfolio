@@ -77,18 +77,6 @@
 }
 .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
 
-/* ── Section scroll-reveal (CSS scroll-driven, no JS) ── */
-@keyframes sectionReveal {
-  from { opacity: 0; transform: translateY(50px); }
-  to   { opacity: 1; transform: translateY(0);    }
-}
-/* skip hero (first child) — it has its own framer-motion entrance */
-main > * + * {
-  animation: sectionReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-timeline: view();
-  animation-range: entry 0% entry 22%;
-}
-
 /* ── Utility: handwritten font ── */
 .font-hand     { font-family: 'Architects Daughter', cursive; }
 .font-serif    { font-family: 'Fraunces', serif; }

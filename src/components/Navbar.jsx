@@ -16,9 +16,17 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 32)
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
+    // The site now moves page by page, so "scrolled" means: past the first
+    // page, or scrolled down inside the current one.
+    let page = 0
+    const onChange = e => { page = e.detail.index; setScrolled(page > 0) }
+    const onScroll = e => setScrolled(page > 0 || e.detail.top > 32)
+    window.addEventListener('pager:change', onChange)
+    window.addEventListener('pager:scroll', onScroll)
+    return () => {
+      window.removeEventListener('pager:change', onChange)
+      window.removeEventListener('pager:scroll', onScroll)
+    }
   }, [])
 
   return (

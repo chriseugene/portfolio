@@ -51,7 +51,7 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <a
-          href="mailto:peugene@slu.edu"
+          href="mailto:chris.eugene.ce@gmail.com"
           className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-white shrink-0 transition-all duration-150 hover:opacity-90 active:scale-95"
           style={{ background: '#e75d0b', boxShadow: '0 2px 8px rgba(231,93,11,0.32)' }}
         >
@@ -97,7 +97,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="mailto:peugene@slu.edu"
+            href="mailto:chris.eugene.ce@gmail.com"
             onClick={() => setOpen(false)}
             className="mt-1 px-4 py-2.5 rounded-xl text-sm font-bold text-center text-white"
             style={{ background: '#e75d0b' }}

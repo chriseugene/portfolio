@@ -10,14 +10,14 @@ const NAME = 'CHRIS EUGENE'
 const socials = [
   { label: 'LinkedIn',              href: 'https://www.linkedin.com/in/praveshchristo01/', wip: false },
   { label: 'GitHub',                 href: 'https://github.com/chriseugene',               wip: false },
-  { label: 'Email',                 href: 'mailto:chris.eug@outlook.com',                 wip: false },
+  { label: 'Email',                 href: 'mailto:chris.eugene.ce@gmail.com',                 wip: false },
 ]
 
 export default function Footer() {
   const [copied, setCopied] = useState(false)
 
   function copyEmail() {
-    navigator.clipboard.writeText('chris.eug@outlook.com')
+    navigator.clipboard.writeText('chris.eugene.ce@gmail.com')
     setCopied(true)
     setTimeout(() => setCopied(false), 2500)
   }
@@ -72,7 +72,7 @@ export default function Footer() {
               onMouseEnter={e => { e.currentTarget.style.background = 'rgba(245,239,231,0.07)'; e.currentTarget.style.borderColor = 'rgba(245,239,231,0.38)' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(245,239,231,0.22)' }}
             >
-              {copied ? '✓  Copied!' : '📋  chris.eug@outlook.com'}
+              {copied ? '✓  Copied!' : '📋  chris.eugene.ce@gmail.com'}
             </button>
 
             {socials.map(s => (

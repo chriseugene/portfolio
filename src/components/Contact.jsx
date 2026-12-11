@@ -27,7 +27,7 @@ function EmailIcon() {
 const socials = [
   { label: 'GitHub',   href: 'https://github.com/',                         Icon: GithubIcon,   external: true  },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/praveshchristo01',     Icon: LinkedInIcon, external: true  },
-  { label: 'Email',    href: 'mailto:peugene@slu.edu',                       Icon: EmailIcon,    external: false },
+  { label: 'Email',    href: 'mailto:chris.eugene.ce@gmail.com',                       Icon: EmailIcon,    external: false },
 ]
 
 const inputCls = {
@@ -72,11 +72,11 @@ export default function Contact() {
         </p>
         <p className="text-center mb-12">
           <a
-            href="mailto:peugene@slu.edu"
+            href="mailto:chris.eugene.ce@gmail.com"
             className="text-sm font-semibold transition-opacity hover:opacity-70"
             style={{ color: '#e75d0b' }}
           >
-            peugene@slu.edu
+            chris.eugene.ce@gmail.com
           </a>
         </p>
 

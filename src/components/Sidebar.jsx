@@ -41,7 +41,7 @@ export default function Sidebar() {
               {l.label}
             </a>
           ))}
-          <a href="mailto:peugene@slu.edu"
+          <a href="mailto:chris.eugene.ce@gmail.com"
             className="mt-2 flex items-center justify-center gap-2 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-[#0a0e1a] font-bold rounded-lg text-sm transition-colors">
             Get In Touch
           </a>
@@ -108,7 +108,7 @@ export default function Sidebar() {
 
           {/* CTAs */}
           <div className="flex gap-2 w-full">
-            <a href="mailto:peugene@slu.edu"
+            <a href="mailto:chris.eugene.ce@gmail.com"
               className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-cyan-500 hover:bg-cyan-400 text-[#0a0e1a] font-bold rounded-lg text-xs transition-colors tracking-wide">
               <MailIcon />
               Email

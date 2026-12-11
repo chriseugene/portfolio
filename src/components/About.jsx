@@ -34,69 +34,8 @@ export default function About() {
             flexWrap: 'wrap',
           }}
         >
-          {/* ── Photo column ── */}
-          <motion.div variants={fadeUp} style={{ flex: '0 0 auto', alignSelf: 'flex-start' }}>
-            <div style={{ position: 'relative', width: 'clamp(240px, 28vw, 340px)' }}>
-              {/* Orange offset shadow */}
-              <div style={{
-                position: 'absolute', inset: 0,
-                transform: 'translate(12px, 12px)',
-                borderRadius: '20px',
-                background: '#e75d0b',
-                opacity: 0.20,
-              }} />
-              {/* Dark border accent */}
-              <div style={{
-                position: 'absolute', inset: 0,
-                transform: 'translate(6px, 6px)',
-                borderRadius: '20px',
-                border: '2px solid #5c554c',
-                opacity: 0.10,
-              }} />
-              {/* Photo card */}
-              <div style={{
-                position: 'relative',
-                borderRadius: '20px',
-                overflow: 'hidden',
-                boxShadow: '0 24px 60px rgba(26,21,16,0.22)',
-                border: '1.5px solid rgba(255,255,255,0.085)',
-                aspectRatio: '3 / 4',
-              }}>
-                <img
-                  src="/about-photo.jpg"
-                  alt="Chris Eugene"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
-                />
-                {/* Gradient at bottom */}
-                <div style={{
-                  position: 'absolute', bottom: 0, left: 0, right: 0, height: '110px',
-                  background: 'linear-gradient(to top, rgba(26,21,16,0.60), transparent)',
-                }} />
-                {/* Available badge */}
-                <div style={{
-                  position: 'absolute', bottom: '16px', left: '16px',
-                  display: 'flex', alignItems: 'center', gap: '7px',
-                }}>
-                  <span style={{
-                    width: '7px', height: '7px', borderRadius: '50%',
-                    background: '#28c840', boxShadow: '0 0 6px #28c840',
-                    display: 'inline-block', flexShrink: 0,
-                  }} />
-                  <span style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: '10px', fontWeight: 600,
-                    color: 'rgba(245,239,231,0.90)',
-                    letterSpacing: '0.04em',
-                  }}>
-                    faculty assistant · washu physics
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
           {/* ── Text column ── */}
-          <motion.div variants={stagger} style={{ flex: '1 1 300px', minWidth: '260px' }}>
+          <motion.div variants={stagger} style={{ flex: '1 1 300px', minWidth: '260px', maxWidth: '760px', margin: '0 auto' }}>
 
             {/* Handwritten label */}
             <motion.p variants={fadeUp} style={{

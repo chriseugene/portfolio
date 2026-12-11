@@ -39,6 +39,7 @@ export default function Hero() {
       id="home"
       style={{ background: '#110e0b', minHeight: '100vh', position: 'relative', overflow: 'hidden' }}
     >
+      <HeroVideo />
       <CircuitBoard />
       <EceSchematic />
       <SineWave />
@@ -219,6 +220,34 @@ export default function Hero() {
 }
 
 /* ══ Sub-components ══════════════════════════════════════ */
+
+/* ── Background video: slow pan across my own ZnO SEM images ──
+   Muted + playsInline so it autoplays on phones. Visitors who ask
+   for reduced motion get the still poster frame instead. */
+function HeroVideo() {
+  const [reduceMotion] = useState(
+    () => typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+  return (
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }} aria-hidden="true">
+      {reduceMotion ? (
+        <img src="/hero-bg-poster.jpg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }} />
+      ) : (
+        <video
+          autoPlay muted loop playsInline preload="auto"
+          poster="/hero-bg-poster.jpg"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }}
+        >
+          <source src="/hero-bg.mp4" type="video/mp4" />
+        </video>
+      )}
+      {/* Darken edges + center so widgets and headline stay readable */}
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(17,14,11,0.50) 0%, rgba(17,14,11,0.25) 45%, rgba(17,14,11,0.80) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '30%', background: 'linear-gradient(to bottom, transparent, #110e0b)' }} />
+    </div>
+  )
+}
 
 /* ── PCB circuit-trace background ── */
 function CircuitBoard() {
